@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV Moderno Minimalista</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #2c3e50;
+        background: #f5f7fa;
+        padding: 20px;
+      }
+
+      .cv-contenedor {
+        max-width: 850px;
+        margin: 0 auto;
+        background: white;
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.1);
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        min-height: 1100px;
+      }
+
+      .cv-sidebar {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 40px 30px;
+      }
+
+      .cv-foto {
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 25px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        border: 4px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .cv-sidebar-seccion {
+        margin-bottom: 30px;
+      }
+
+      .cv-sidebar-titulo {
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 15px;
+        font-weight: 600;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+        padding-bottom: 10px;
+      }
+
+      .cv-contacto-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 12px;
+        font-size: 0.85rem;
+        line-height: 1.4;
+        word-break: break-word;
+      }
+
+      .cv-contacto-item svg {
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .cv-habilidad-item {
+        margin-bottom: 15px;
+      }
+
+      .cv-habilidad-nombre {
+        font-size: 0.85rem;
+        margin-bottom: 5px;
+      }
+
+      .cv-barra-progreso {
+        width: 100%;
+        height: 6px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .cv-barra-progreso-lleno {
+        height: 100%;
+        background: white;
+        border-radius: 10px;
+        width: 90%;
+      }
+
+      .cv-contenido-principal {
+        padding: 40px;
+      }
+
+      .cv-nombre {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #667eea;
+        margin-bottom: 5px;
+        min-height: 50px;
+      }
+
+      .cv-titulo-profesional {
+        font-size: 1.2rem;
+        color: #7f8c8d;
+        font-weight: 300;
+        margin-bottom: 30px;
+        min-height: 30px;
+      }
+
+      .cv-seccion {
+        margin-bottom: 35px;
+      }
+
+      .cv-seccion-titulo {
+        font-size: 1.3rem;
+        color: #667eea;
+        margin-bottom: 20px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .cv-seccion-titulo::before {
+        content: '';
+        width: 4px;
+        height: 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 10px;
+      }
+
+      .cv-resumen {
+        line-height: 1.7;
+        color: #555;
+        min-height: 80px;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        max-width: 100%;
+        text-align: left;
+      }
+
+      .cv-timeline {
+        position: relative;
+        padding-left: 30px;
+      }
+
+      .cv-timeline::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+      }
+
+      .cv-timeline-item {
+        position: relative;
+        margin-bottom: 25px;
+        min-height: 100px;
+      }
+
+      .cv-timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -35px;
+        top: 5px;
+        width: 10px;
+        height: 10px;
+        background: #667eea;
+        border-radius: 50%;
+        border: 2px solid white;
+        box-shadow: 0 0 0 2px #667eea;
+      }
+
+      .cv-item-titulo {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 5px;
+        min-height: 25px;
+      }
+
+      .cv-item-subtitulo {
+        font-size: 0.95rem;
+        color: #667eea;
+        margin-bottom: 5px;
+        font-weight: 600;
+        min-height: 22px;
+      }
+
+      .cv-item-fecha {
+        font-size: 0.8rem;
+        color: #95a5a6;
+        margin-bottom: 10px;
+        display: inline-block;
+        padding: 3px 10px;
+        background: #f0f2f5;
+        border-radius: 15px;
+      }
+
+      .cv-item-descripcion {
+        line-height: 1.6;
+        color: #555;
+        font-size: 0.9rem;
+        min-height: 50px;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+      }
+
+      .cv-item-descripcion ul {
+        margin-left: 20px;
+        margin-top: 10px;
+      }
+
+      .cv-item-descripcion li {
+        margin-bottom: 5px;
+      }
+
+      .cv-idioma-item {
+        margin-bottom: 15px;
+      }
+
+      .cv-idioma-nombre {
+        font-size: 0.85rem;
+        margin-bottom: 5px;
+      }
+
+      @media print {
+        body {
+          padding: 0;
+          background: white;
+        }
+        .cv-contenedor {
+          box-shadow: none;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .cv-contenedor {
+          grid-template-columns: 1fr;
+        }
+
+        .cv-sidebar {
+          padding: 30px 20px;
+        }
+
+        .cv-contenido-principal {
+          padding: 30px 20px;
+        }
+
+        .cv-nombre {
+          font-size: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cv-contenedor">
+      <aside class="cv-sidebar">
+        <div class="cv-foto">
+          <span>👤</span>
+        </div>
+
+        <section class="cv-sidebar-seccion">
+          <h2 class="cv-sidebar-titulo">Contacto</h2>
+          <div class="cv-contacto-item">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="white">
+              <path
+                d="M3 3h10a1 1 0 011 1v8a1 1 0 01-1 1H3a1 1 0 01-1-1V4a1 1 0 011-1zm0 1v.217l5 2.5 5-2.5V4H3zm0 1.383V12h10V5.383l-5 2.5-5-2.5z"
+              />
+            </svg>
+            <span id="cv-email"></span>
+          </div>
+          <div class="cv-contacto-item">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="white">
+              <path
+                d="M3.654 1.328a.678.678 0 00-.95 0l-.903.904a1.822 1.822 0 00-.048 2.489c.587.687 1.496 1.745 2.652 2.9 1.157 1.157 2.214 2.066 2.901 2.653a1.822 1.822 0 002.489-.048l.904-.903a.678.678 0 000-.95L8.03 5.704a.678.678 0 00-.95 0l-.55.55a.41.41 0 01-.578 0c-.365-.365-.914-.914-1.507-1.507-.593-.593-1.142-1.142-1.507-1.507a.41.41 0 010-.578l.55-.55a.678.678 0 000-.95L3.654 1.328z"
+              />
+            </svg>
+            <span id="cv-telefono"></span>
+          </div>
+          <div class="cv-contacto-item">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="white">
+              <path
+                d="M8 0a5.5 5.5 0 00-5.5 5.5c0 3.038 5.5 10.5 5.5 10.5s5.5-7.462 5.5-10.5A5.5 5.5 0 008 0zm0 7.5a2 2 0 110-4 2 2 0 010 4z"
+              />
+            </svg>
+            <span id="cv-ubicacion"></span>
+          </div>
+          <div class="cv-contacto-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+              <path
+                d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.098 2.794.142v3.24l-1.918.001c-1.504 0-1.796.716-1.796 1.764v2.314h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.324-.593 1.324-1.324V1.325C24 .593 23.407 0 22.675 0z"
+              />
+            </svg>
+            <span id="cv-linkedin"></span>
+          </div>
+        </section>
+
+        <section class="cv-sidebar-seccion">
+          <h2 class="cv-sidebar-titulo">Habilidades</h2>
+          <div id="cv-habilidades"></div>
+        </section>
+
+        <section class="cv-sidebar-seccion">
+          <h2 class="cv-sidebar-titulo">Idiomas</h2>
+          <div id="cv-idiomas"></div>
+        </section>
+      </aside>
+
+      <main class="cv-contenido-principal">
+        <header>
+          <h1 class="cv-nombre" id="cv-nombre"></h1>
+          <p class="cv-titulo-profesional" id="cv-titulo-profesional"></p>
+        </header>
+
+        <section class="cv-seccion">
+          <h2 class="cv-seccion-titulo">Acerca de Mí</h2>
+          <p class="cv-resumen" id="cv-resumen"></p>
+        </section>
+
+        <section class="cv-seccion">
+          <h2 class="cv-seccion-titulo">Experiencia Profesional</h2>
+          <div class="cv-timeline" id="cv-experiencias"></div>
+        </section>
+
+        <section class="cv-seccion">
+          <h2 class="cv-seccion-titulo">Educación</h2>
+          <div class="cv-timeline" id="cv-educacion"></div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV Profesional Moderno</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Calibri', 'Arial', sans-serif;
+        color: #2d3748;
+        background: #f0f4f8;
+        padding: 20px;
+      }
+
+      .cv-contenedor {
+        max-width: 850px;
+        margin: 0 auto;
+        background: white;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+        display: grid;
+        grid-template-columns: 280px 1fr;
+      }
+
+      .cv-sidebar {
+        background: #2d3748;
+        color: white;
+        padding: 40px 30px;
+      }
+
+      .cv-foto-contenedor {
+        width: 140px;
+        height: 140px;
+        margin: 0 auto 30px;
+        background: linear-gradient(135deg, #4299e1 0%, #667eea 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .cv-seccion-sidebar {
+        margin-bottom: 30px;
+      }
+
+      .cv-sidebar-titulo {
+        font-size: 1rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 15px;
+        color: #4299e1;
+        border-bottom: 2px solid #4299e1;
+        padding-bottom: 8px;
+      }
+
+      .cv-contacto-lista {
+        list-style: none;
+      }
+
+      .cv-contacto-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 15px;
+        font-size: 0.85rem;
+        line-height: 1.5;
+        word-break: break-word;
+      }
+
+      .cv-contacto-icono {
+        font-size: 1rem;
+        flex-shrink: 0;
+      }
+
+      .cv-habilidad-item {
+        background: rgba(66, 153, 225, 0.15);
+        padding: 10px 12px;
+        border-radius: 6px;
+        margin-bottom: 10px;
+        font-size: 0.9rem;
+        border-left: 3px solid #4299e1;
+      }
+
+      .cv-idioma-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .cv-idioma-nombre {
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      .cv-idioma-nivel {
+        font-size: 0.8rem;
+        color: #4299e1;
+      }
+
+      .cv-contenido-principal {
+        padding: 40px;
+      }
+
+      .cv-encabezado-principal {
+        margin-bottom: 35px;
+      }
+
+      .cv-nombre {
+        font-size: 2.8rem;
+        font-weight: 700;
+        color: #2d3748;
+        margin-bottom: 8px;
+        letter-spacing: 1px;
+        min-height: 60px;
+      }
+
+      .cv-titulo-profesional {
+        font-size: 1.3rem;
+        color: #4299e1;
+        font-weight: 600;
+        margin-bottom: 25px;
+        min-height: 32px;
+      }
+
+      .cv-seccion {
+        margin-bottom: 35px;
+      }
+
+      .cv-seccion-titulo {
+        font-size: 1.5rem;
+        color: #2d3748;
+        margin-bottom: 20px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .cv-seccion-titulo::before {
+        content: '';
+        width: 40px;
+        height: 4px;
+        background: linear-gradient(90deg, #4299e1 0%, #667eea 100%);
+        border-radius: 2px;
+      }
+
+      .cv-resumen {
+        line-height: 1.8;
+        color: #4a5568;
+        text-align: justify;
+        padding: 20px;
+        background: #f7fafc;
+        border-radius: 8px;
+        border-left: 4px solid #4299e1;
+        min-height: 90px;
+      }
+
+      .cv-lista-items {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .cv-item {
+        padding: 20px;
+        background: #f7fafc;
+        border-radius: 8px;
+        border-left: 4px solid #4299e1;
+        min-height: 110px;
+      }
+
+      .cv-item-superior {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 10px;
+        gap: 15px;
+      }
+
+      .cv-item-info {
+        flex: 1;
+      }
+
+      .cv-item-titulo {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #2d3748;
+        margin-bottom: 5px;
+        min-height: 28px;
+      }
+
+      .cv-item-subtitulo {
+        font-size: 1rem;
+        color: #4299e1;
+        font-weight: 600;
+        margin-bottom: 5px;
+        min-height: 24px;
+      }
+
+      .cv-item-fecha {
+        background: #4299e1;
+        color: white;
+        padding: 5px 12px;
+        border-radius: 15px;
+        font-size: 0.8rem;
+        white-space: nowrap;
+        font-weight: 600;
+      }
+
+      .cv-item-descripcion {
+        line-height: 1.7;
+        color: #4a5568;
+        font-size: 0.95rem;
+        min-height: 50px;
+      }
+
+      .cv-item-descripcion ul {
+        margin-left: 20px;
+        margin-top: 10px;
+      }
+
+      .cv-item-descripcion li {
+        margin-bottom: 6px;
+      }
+
+      .cv-item-descripcion li::marker {
+        color: #4299e1;
+      }
+
+      @media print {
+        body {
+          padding: 0;
+          background: white;
+        }
+        .cv-contenedor {
+          box-shadow: none;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .cv-contenedor {
+          grid-template-columns: 1fr;
+        }
+
+        .cv-sidebar {
+          padding: 30px 20px;
+        }
+
+        .cv-contenido-principal {
+          padding: 30px 20px;
+        }
+
+        .cv-nombre {
+          font-size: 2.2rem;
+        }
+
+        .cv-item-superior {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <article class="cv-contenedor">
+      <aside class="cv-sidebar">
+        <div class="cv-foto-contenedor">
+          <span>👤</span>
+        </div>
+
+        <section class="cv-seccion-sidebar">
+          <h2 class="cv-sidebar-titulo">Contacto</h2>
+          <ul class="cv-contacto-lista">
+            <li class="cv-contacto-item">
+              <span class="cv-contacto-icono">📧</span>
+              <span id="cv-email"></span>
+            </li>
+            <li class="cv-contacto-item">
+              <span class="cv-contacto-icono">📱</span>
+              <span id="cv-telefono"></span>
+            </li>
+            <li class="cv-contacto-item">
+              <span class="cv-contacto-icono">📍</span>
+              <span id="cv-ubicacion"></span>
+            </li>
+            <li class="cv-contacto-item">
+              <span class="cv-contacto-icono">🔗</span>
+              <span id="cv-linkedin"></span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="cv-seccion-sidebar">
+          <h2 class="cv-sidebar-titulo">Habilidades</h2>
+          <div id="cv-habilidades"></div>
+        </section>
+
+        <section class="cv-seccion-sidebar">
+          <h2 class="cv-sidebar-titulo">Idiomas</h2>
+          <div id="cv-idiomas"></div>
+        </section>
+      </aside>
+
+      <main class="cv-contenido-principal">
+        <header class="cv-encabezado-principal">
+          <h1 class="cv-nombre" id="cv-nombre"></h1>
+          <p class="cv-titulo-profesional" id="cv-titulo-profesional"></p>
+        </header>
+
+        <section class="cv-seccion">
+          <h2 class="cv-seccion-titulo">Perfil Profesional</h2>
+          <p class="cv-resumen" id="cv-resumen"></p>
+        </section>
+
+        <section class="cv-seccion">
+          <h2 class="cv-seccion-titulo">Experiencia Laboral</h2>
+          <div class="cv-lista-items" id="cv-experiencias"></div>
+        </section>
+
+        <section class="cv-seccion">
+          <h2 class="cv-seccion-titulo">Formación Académica</h2>
+          <div class="cv-lista-items" id="cv-educacion"></div>
+        </section>
+      </main>
+    </article>
+  </body>
+</html>

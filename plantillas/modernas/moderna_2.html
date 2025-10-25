@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV Moderno Gradiente</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+          sans-serif;
+        color: #1a202c;
+        background: linear-gradient(
+          135deg,
+          #667eea 0%,
+          #764ba2 50%,
+          #f093fb 100%
+        );
+        padding: 20px;
+      }
+
+      .cv-contenedor {
+        max-width: 850px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      }
+
+      .cv-encabezado {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 50px 40px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cv-encabezado::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 400px;
+        height: 400px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+      }
+
+      .cv-encabezado::after {
+        content: '';
+        position: absolute;
+        bottom: -40%;
+        left: -20%;
+        width: 350px;
+        height: 350px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+      }
+
+      .cv-foto {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 4px solid rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        position: absolute;
+        top: 30px;
+        right: 40px;
+        overflow: hidden;
+      }
+
+      .cv-foto img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+      }
+
+      .cv-encabezado-contenido {
+        position: relative;
+        z-index: 1;
+        padding-right: 160px;
+      }
+
+      .cv-nombre {
+        font-size: 3rem;
+        font-weight: 900;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        letter-spacing: 1px;
+        min-height: 65px;
+      }
+
+      .cv-titulo-profesional {
+        font-size: 1.4rem;
+        font-weight: 300;
+        margin-bottom: 25px;
+        opacity: 0.95;
+        min-height: 35px;
+      }
+
+      .cv-contacto {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        font-size: 0.9rem;
+      }
+
+      .cv-contacto-item {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 8px 16px;
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .cv-contenido {
+        padding: 40px;
+      }
+
+      .cv-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 40px;
+      }
+
+      .cv-seccion {
+        margin-bottom: 35px;
+      }
+
+      .cv-seccion-titulo {
+        font-size: 1.5rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 20px;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        position: relative;
+        padding-left: 20px;
+      }
+
+      .cv-seccion-titulo::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 8px;
+        height: 8px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 50%;
+      }
+
+      .cv-resumen {
+        line-height: 1.8;
+        color: #4a5568;
+        background: linear-gradient(
+          135deg,
+          rgba(102, 126, 234, 0.08) 0%,
+          rgba(118, 75, 162, 0.08) 100%
+        );
+        padding: 20px;
+        border-radius: 15px;
+        border-left: 4px solid #667eea;
+        font-style: italic;
+        min-height: 100px;
+      }
+
+      .cv-item {
+        margin-bottom: 25px;
+        padding: 20px;
+        background: #f7fafc;
+        border-radius: 12px;
+        border-left: 4px solid #667eea;
+        transition: transform 0.2s;
+        min-height: 120px;
+      }
+
+      .cv-item:hover {
+        transform: translateX(5px);
+      }
+
+      .cv-item-titulo {
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: #2d3748;
+        margin-bottom: 5px;
+        min-height: 28px;
+      }
+
+      .cv-item-subtitulo {
+        font-size: 1rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 8px;
+        font-weight: 700;
+        min-height: 24px;
+      }
+
+      .cv-item-fecha {
+        font-size: 0.8rem;
+        color: white;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 4px 12px;
+        border-radius: 15px;
+        display: inline-block;
+        margin-bottom: 12px;
+      }
+
+      .cv-item-descripcion {
+        line-height: 1.7;
+        color: #4a5568;
+        font-size: 0.9rem;
+        min-height: 50px;
+      }
+
+      .cv-item-descripcion ul {
+        margin-left: 20px;
+        margin-top: 10px;
+      }
+
+      .cv-item-descripcion li {
+        margin-bottom: 5px;
+      }
+
+      .cv-item-descripcion li::marker {
+        color: #667eea;
+      }
+
+      .cv-sidebar .cv-seccion-titulo {
+        font-size: 1.1rem;
+      }
+
+      .cv-habilidades-lista {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .cv-habilidad {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .cv-habilidad-punto {
+        width: 12px;
+        height: 12px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      .cv-habilidad-texto {
+        font-size: 0.9rem;
+        color: #2d3748;
+        font-weight: 600;
+      }
+
+      .cv-progreso {
+        margin-bottom: 15px;
+      }
+
+      .cv-progreso-nombre {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #2d3748;
+        margin-bottom: 6px;
+      }
+
+      .cv-progreso-barra {
+        height: 8px;
+        background: #e2e8f0;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .cv-progreso-lleno {
+        height: 100%;
+        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        border-radius: 10px;
+        width: 90%;
+      }
+
+      @media print {
+        body {
+          padding: 0;
+          background: white;
+        }
+        .cv-contenedor {
+          box-shadow: none;
+          border-radius: 0;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .cv-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .cv-nombre {
+          font-size: 2.2rem;
+        }
+
+        .cv-encabezado {
+          padding: 40px 25px;
+        }
+
+        .cv-contenido {
+          padding: 30px 25px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cv-contenedor">
+      <header class="cv-encabezado">
+        <div class="cv-foto">
+          <span>👤</span>
+        </div>
+        <div class="cv-encabezado-contenido">
+          <h1 class="cv-nombre" id="cv-nombre"></h1>
+          <p class="cv-titulo-profesional" id="cv-titulo-profesional"></p>
+          <div class="cv-contacto">
+            <div class="cv-contacto-item">
+              <span>📱</span>
+              <span id="cv-telefono"></span>
+            </div>
+            <div class="cv-contacto-item">
+              <span>📧</span>
+              <span id="cv-email"></span>
+            </div>
+            <div class="cv-contacto-item">
+              <span>📍</span>
+              <span id="cv-ubicacion"></span>
+            </div>
+            <div class="cv-contacto-item">
+              <span>📘</span>
+              <span id="cv-linkedin"></span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="cv-contenido">
+        <div class="cv-grid">
+          <div class="cv-columna-principal">
+            <section class="cv-seccion">
+              <h2 class="cv-seccion-titulo">Perfil</h2>
+              <p class="cv-resumen" id="cv-resumen"></p>
+            </section>
+
+            <section class="cv-seccion">
+              <h2 class="cv-seccion-titulo">Experiencia</h2>
+              <div id="cv-experiencias"></div>
+            </section>
+
+            <section class="cv-seccion">
+              <h2 class="cv-seccion-titulo">Educación</h2>
+              <div id="cv-educacion"></div>
+            </section>
+          </div>
+
+          <aside class="cv-sidebar">
+            <section class="cv-seccion">
+              <h2 class="cv-seccion-titulo">Habilidades</h2>
+              <div class="cv-habilidades-lista" id="cv-habilidades"></div>
+            </section>
+
+            <section class="cv-seccion">
+              <h2 class="cv-seccion-titulo">Idiomas</h2>
+              <div id="cv-idiomas"></div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

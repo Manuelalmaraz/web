@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crea tu Currículum</title>
+    <link rel="stylesheet" href="./assets/css/estilos.css" />
+    <link rel="stylesheet" href="./assets/css/formulario.css" />
+  </head>
+  <body>
+    <div class="barra-progreso-superior">
+      <div class="progreso-linea"></div>
+    </div>
+
+    <main class="contenedor-principal">
+      <section class="columna-formulario">
+        <div class="formulario-contenedor">
+          <header class="formulario-encabezado">
+            <a href="./index.html" class="boton-volver">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path
+                  d="M12.5 15L7.5 10L12.5 5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+              Volver
+            </a>
+            <h1 class="formulario-titulo">Crea tu Currículum</h1>
+            <p class="formulario-descripcion">
+              Completa la información y mira tu CV actualizarse en tiempo real
+            </p>
+          </header>
+
+          <nav class="pasos-indicador" aria-label="Progreso del formulario">
+            <div class="paso activo" data-paso="1">
+              <div class="paso-numero">1</div>
+              <div class="paso-nombre">Personal</div>
+            </div>
+            <div class="paso" data-paso="2">
+              <div class="paso-numero">2</div>
+              <div class="paso-nombre">Resumen</div>
+            </div>
+            <div class="paso" data-paso="3">
+              <div class="paso-numero">3</div>
+              <div class="paso-nombre">Experiencia</div>
+            </div>
+            <div class="paso" data-paso="4">
+              <div class="paso-numero">4</div>
+              <div class="paso-nombre">Educación</div>
+            </div>
+            <div class="paso" data-paso="5">
+              <div class="paso-numero">5</div>
+              <div class="paso-nombre">Habilidades</div>
+            </div>
+          </nav>
+
+          <form id="formulario-cv" class="formulario-cv">
+            <!-- Paso 1: Información Personal -->
+            <section id="paso-1" class="paso-contenido activo">
+              <h2 class="paso-titulo">Información Personal</h2>
+
+              <div
+                class="grupo-campo"
+                style="text-align: center; margin-bottom: 25px"
+              >
+                <div
+                  class="foto-placeholder"
+                  style="
+                    width: 100px;
+                    height: 100px;
+                    border-radius: 50%;
+                    background: linear-gradient(
+                      135deg,
+                      #667eea 0%,
+                      #764ba2 100%
+                    );
+                    margin: 0 auto 12px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    cursor: pointer;
+                    transition: transform 0.2s;
+                    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+                  "
+                >
+                  <svg
+                    width="48"
+                    height="48"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="white"
+                    stroke-width="2"
+                  >
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </div>
+                <input
+                  type="file"
+                  id="foto-perfil"
+                  accept="image/*"
+                  style="display: none"
+                  aria-label="Subir foto de perfil"
+                />
+                <p class="campo-ayuda">Click en la foto para cambiarla</p>
+              </div>
+
+              <div class="grupo-campo">
+                <label class="etiqueta-campo" for="nombreCompleto"
+                  >Nombre Completo *</label
+                >
+                <input
+                  type="text"
+                  id="nombreCompleto"
+                  name="nombreCompleto"
+                  class="campo-entrada"
+                  placeholder="Nombre completo"
+                  required
+                  aria-required="true"
+                />
+              </div>
+
+              <!-- Título Profesional -->
+              <div class="grupo-campo">
+                <label class="etiqueta-campo" for="tituloProfesional"
+                  >Título Profesional *</label
+                >
+                <input
+                  type="text"
+                  id="tituloProfesional"
+                  name="tituloProfesional"
+                  class="campo-entrada"
+                  placeholder="Título profesional"
+                  required
+                  aria-required="true"
+                />
+              </div>
+
+              <div class="grupo-campo-doble">
+                <div class="grupo-campo">
+                  <label class="etiqueta-campo" for="email"
+                    >Correo Electrónico *</label
+                  >
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="campo-entrada"
+                    placeholder="correo@ejemplo.com"
+                    required
+                    aria-required="true"
+                  />
+                </div>
+                <div class="grupo-campo">
+                  <label class="etiqueta-campo" for="telefono">Teléfono</label>
+                  <input
+                    type="tel"
+                    id="telefono"
+                    name="telefono"
+                    class="campo-entrada"
+                    placeholder="Número de teléfono"
+                  />
+                </div>
+              </div>
+
+              <div class="grupo-campo">
+                <label class="etiqueta-campo" for="ubicacion">Ubicación</label>
+                <input
+                  type="text"
+                  id="ubicacion"
+                  name="ubicacion"
+                  class="campo-entrada"
+                  placeholder="Ciudad, País"
+                />
+              </div>
+
+              <div class="grupo-campo-doble">
+                <div class="grupo-campo">
+                  <label class="etiqueta-campo" for="nit">Feceboock</label>
+                  <input
+                    type="text"
+                    id="nit"
+                    name="nit"
+                    class="campo-entrada"
+                    placeholder="Feceboock"
+                  />
+                </div>
+              </div>
+            </section>
+
+            <!-- Paso 2: Resumen Profesional -->
+            <section id="paso-2" class="paso-contenido">
+              <h2 class="paso-titulo">Resumen Profesional</h2>
+
+              <div class="grupo-campo campo-con-ia">
+                <label class="etiqueta-campo" for="resumen"
+                  >Perfil Profesional</label
+                >
+                <textarea
+                  id="resumen"
+                  name="resumen"
+                  class="campo-textarea"
+                  rows="6"
+                  placeholder="Describe brevemente tu experiencia, habilidades principales y objetivos profesionales"
+                  style="padding-bottom: 50px"
+                ></textarea>
+                <button
+                  type="button"
+                  class="boton-ia"
+                  data-campo="resumen"
+                  aria-label="Mejorar texto con inteligencia artificial"
+                >
+                  Puedes mejorarlo con IA
+                </button>
+                <p class="campo-ayuda">
+                  Un resumen breve de tu trayectoria profesional
+                </p>
+              </div>
+            </section>
+
+            <!-- Paso 3: Experiencia Profesional -->
+            <section id="paso-3" class="paso-contenido">
+              <h2 class="paso-titulo">Experiencia Profesional</h2>
+
+              <div id="experiencias-lista">
+                <article class="experiencia-item">
+                  <header class="item-encabezado">
+                    <h3 class="item-titulo">Experiencia 1</h3>
+                    <button
+                      type="button"
+                      class="boton-eliminar-item"
+                      onclick="eliminarItem(this)"
+                      aria-label="Eliminar experiencia"
+                    >
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                      >
+                        <path
+                          d="M12 4L4 12M4 4l8 8"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                        />
+                      </svg>
+                    </button>
+                  </header>
+
+                  <div class="grupo-campo">
+                    <label class="etiqueta-campo">Cargo</label>
+                    <input
+                      type="text"
+                      class="campo-entrada"
+                      name="experiencia-puesto[]"
+                      placeholder="Cargo o posición"
+                    />
+                  </div>
+
+                  <div class="grupo-campo">
+                    <label class="etiqueta-campo">Empresa</label>
+                    <input
+                      type="text"
+                      class="campo-entrada"
+                      name="experiencia-empresa[]"
+                      placeholder="Nombre de la empresa"
+                    />
+                  </div>
+
+                  <div class="grupo-campo">
+                    <label class="etiqueta-campo">Fecha de Inicio</label>
+                    <input
+                      type="date"
+                      class="campo-entrada"
+                      name="experiencia-inicio[]"
+                      value="2023-03-01"
+                    />
+                  </div>
+
+                  <div class="grupo-campo">
+                    <label class="etiqueta-campo">Fecha de Finalización</label>
+                    <input
+                      type="date"
+                      class="campo-entrada"
+                      name="experiencia-fin[]"
+                      value="2025-01-31"
+                    />
+                  </div>
+
+                  <label class="checkbox-campo">
+                    <input type="checkbox" name="experiencia-actual[]" />
+                    <span>Trabajo aquí actualmente</span>
+                  </label>
+
+                  <div class="grupo-campo campo-con-ia">
+                    <label class="etiqueta-campo">Responsabilidades</label>
+                    <textarea
+                      class="campo-textarea"
+                      name="experiencia-descripcion[]"
+                      rows="4"
+                      placeholder="Describe tus principales responsabilidades y logros en este puesto"
+                      style="padding-bottom: 50px"
+                    ></textarea>
+                    <button
+                      type="button"
+                      class="boton-ia"
+                      aria-label="Mejorar texto con inteligencia artificial"
+                    >
+                      Puedes mejorarlo con IA
+                    </button>
+                  </div>
+                </article>
+              </div>
+
+              <button
+                type="button"
+                id="agregar-experiencia"
+                class="boton-agregar"
+              >
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M10 4V16M4 10H16"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                Agregar Experiencia
+              </button>
+            </section>
+
+            <!-- Paso 4: Educación -->
+            <section id="paso-4" class="paso-contenido">
+              <h2 class="paso-titulo">Educación</h2>
+
+              <div id="educacion-lista">
+                <article class="educacion-item">
+                  <header class="item-encabezado">
+                    <h3 class="item-titulo">Educación 1</h3>
+                    <button
+                      type="button"
+                      class="boton-eliminar-item"
+                      onclick="eliminarItem(this)"
+                      aria-label="Eliminar educación"
+                    >
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                      >
+                        <path
+                          d="M12 4L4 12M4 4l8 8"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                        />
+                      </svg>
+                    </button>
+                  </header>
+
+                  <div class="grupo-campo">
+                    <label class="etiqueta-campo">Título</label>
+                    <input
+                      type="text"
+                      class="campo-entrada"
+                      name="educacion-titulo[]"
+                      placeholder="Título obtenido"
+                    />
+                  </div>
+
+                  <div class="grupo-campo">
+                    <label class="etiqueta-campo">Institución</label>
+                    <input
+                      type="text"
+                      class="campo-entrada"
+                      name="educacion-institucion[]"
+                      placeholder="Nombre de la institución"
+                    />
+                  </div>
+
+                  <div class="grupo-campo-doble">
+                    <div class="grupo-campo">
+                      <label class="etiqueta-campo">Año de Inicio</label>
+                      <input
+                        type="number"
+                        class="campo-entrada"
+                        name="educacion-inicio[]"
+                        placeholder="2019"
+                        min="1990"
+                        max="2030"
+                        value="2019"
+                      />
+                    </div>
+                    <div class="grupo-campo">
+                      <label class="etiqueta-campo">Año de Finalización</label>
+                      <input
+                        type="number"
+                        class="campo-entrada"
+                        name="educacion-fin[]"
+                        placeholder="2023"
+                        min="1990"
+                        max="2030"
+                        value="2023"
+                      />
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <button
+                type="button"
+                id="agregar-educacion"
+                class="boton-agregar"
+              >
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M10 4V16M4 10H16"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                Agregar Educación
+              </button>
+            </section>
+
+            <section id="paso-5" class="paso-contenido">
+              <h2 class="paso-titulo">Habilidades e Idiomas</h2>
+
+              <div class="grupo-campo">
+                <label class="etiqueta-campo" for="habilidades"
+                  >Habilidades</label
+                >
+                <textarea
+                  id="habilidades"
+                  name="habilidades"
+                  class="campo-textarea"
+                  rows="7"
+                  placeholder="Escribe cada habilidad y presiona Enter"
+                ></textarea>
+                <p class="campo-ayuda">
+                  Presiona <strong>Enter</strong> después de cada habilidad para
+                  agregar viñetas automáticamente
+                </p>
+              </div>
+
+              <div class="grupo-campo">
+                <label class="etiqueta-campo" for="idiomas">Idiomas</label>
+                <textarea
+                  id="idiomas"
+                  name="idiomas"
+                  class="campo-textarea"
+                  rows="5"
+                  placeholder="Español - Nativo&#10;Inglés - Avanzado&#10;Francés - Intermedio"
+                ></textarea>
+                <p class="campo-ayuda">
+                  Escribe cada idioma en una línea:
+                  <strong>Idioma - Nivel</strong>
+                </p>
+              </div>
+            </section>
+
+            <nav
+              class="botones-navegacion"
+              aria-label="Navegación del formulario"
+            >
+              <button
+                type="button"
+                id="boton-anterior"
+                class="boton boton-secundario"
+                style="display: none"
+              >
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M12.5 15L7.5 10L12.5 5"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                Anterior
+              </button>
+              <button
+                type="button"
+                id="boton-siguiente"
+                class="boton boton-primario"
+              >
+                <span id="texto-siguiente">Siguiente</span>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M7.5 15L12.5 10L7.5 5"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </button>
+            </nav>
+          </form>
+        </div>
+      </section>
+
+      <aside class="columna-vista-previa">
+        <div class="vista-previa-contenedor">
+          <header class="vista-previa-encabezado">
+            <h2 class="vista-previa-titulo">Vista Previa</h2>
+            <div class="vista-previa-acciones">
+              <button
+                id="boton-zoom-menos"
+                class="boton-accion"
+                aria-label="Alejar vista previa"
+              >
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M4 10H16"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </button>
+              <button
+                id="boton-zoom-mas"
+                class="boton-accion"
+                aria-label="Acercar vista previa"
+              >
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M10 4V16M4 10H16"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </button>
+              <button id="boton-descargar" class="boton-accion boton-primario">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M10 12V4M10 12L7 9M10 12L13 9M4 16H16"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                Descargar
+              </button>
+            </div>
+          </header>
+
+          <div class="vista-previa-frame">
+            <iframe
+              id="plantilla-iframe"
+              src="./plantillas/modernas/moderna_1.html"
+              title="Vista previa del currículum"
+            ></iframe>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <script src="./assets/js/formulario.js"></script>
+    <script src="./assets/js/preview.js"></script>
+    <script src="./assets/js/ia_mock.js"></script>
+  </body>
+</html>

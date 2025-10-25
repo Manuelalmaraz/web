@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV Profesional</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Georgia', 'Times New Roman', serif;
+        color: #333;
+        background: #f5f5f5;
+        padding: 20px;
+      }
+
+      .cv-contenedor {
+        max-width: 800px;
+        margin: 0 auto;
+        background: white;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Encabezado */
+      .cv-encabezado {
+        background: #2c3e50;
+        color: white;
+        padding: 40px;
+        text-align: center;
+      }
+
+      .cv-nombre {
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      .cv-titulo-profesional {
+        font-size: 1.2rem;
+        font-weight: 300;
+        margin-bottom: 20px;
+        color: #ecf0f1;
+      }
+
+      .cv-contacto {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        font-size: 0.9rem;
+      }
+
+      .cv-contacto-item {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      /* Contenido Principal */
+      .cv-contenido {
+        padding: 40px;
+      }
+
+      .cv-seccion {
+        margin-bottom: 35px;
+      }
+
+      .cv-seccion-titulo {
+        font-size: 1.5rem;
+        color: #2c3e50;
+        border-bottom: 2px solid #2c3e50;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      /* Resumen */
+      .cv-resumen {
+        line-height: 1.6;
+        text-align: justify;
+        color: #555;
+      }
+
+      /* Experiencia y Educación */
+      .cv-item {
+        margin-bottom: 25px;
+        padding-left: 20px;
+        border-left: 3px solid #ecf0f1;
+      }
+
+      .cv-item-titulo {
+        font-size: 1.1rem;
+        font-weight: bold;
+        color: #2c3e50;
+        margin-bottom: 5px;
+      }
+
+      .cv-item-subtitulo {
+        font-size: 1rem;
+        color: #7f8c8d;
+        margin-bottom: 5px;
+        font-style: italic;
+      }
+
+      .cv-item-fecha {
+        font-size: 0.9rem;
+        color: #95a5a6;
+        margin-bottom: 10px;
+      }
+
+      .cv-item-descripcion {
+        line-height: 1.6;
+        color: #555;
+      }
+
+      .cv-item-descripcion ul {
+        margin-left: 20px;
+        margin-top: 10px;
+      }
+
+      .cv-item-descripcion li {
+        margin-bottom: 5px;
+      }
+
+      /* Habilidades */
+      .cv-habilidades-lista {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+      }
+
+      .cv-habilidad {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+        background: #ecf0f1;
+        border-radius: 5px;
+      }
+
+      .cv-habilidad-icono {
+        width: 8px;
+        height: 8px;
+        background: #2c3e50;
+        border-radius: 50%;
+      }
+
+      .cv-habilidad-texto {
+        font-size: 0.95rem;
+        color: #555;
+      }
+
+      /* Referencias */
+      .cv-referencias-lista {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+      }
+
+      .cv-referencia {
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 5px;
+      }
+
+      .cv-referencia-nombre {
+        font-weight: bold;
+        color: #2c3e50;
+        margin-bottom: 5px;
+      }
+
+      .cv-referencia-cargo {
+        font-size: 0.9rem;
+        color: #7f8c8d;
+        margin-bottom: 5px;
+      }
+
+      .cv-referencia-contacto {
+        font-size: 0.85rem;
+        color: #95a5a6;
+      }
+
+      /* Responsive */
+      @media print {
+        body {
+          padding: 0;
+          background: white;
+        }
+        .cv-contenedor {
+          box-shadow: none;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .cv-nombre {
+          font-size: 2rem;
+        }
+        .cv-contacto {
+          flex-direction: column;
+          gap: 10px;
+        }
+        .cv-contenido {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cv-contenedor">
+      <!-- Encabezado -->
+      <header class="cv-encabezado">
+        <h1 class="cv-nombre" id="cv-nombre">NOMBRE COMPLETO</h1>
+        <p class="cv-titulo-profesional" id="cv-titulo-profesional">
+          Título Profesional
+        </p>
+        <div class="cv-contacto">
+          <div class="cv-contacto-item">
+            <span>📧</span>
+            <span id="cv-email">email@ejemplo.com</span>
+          </div>
+          <div class="cv-contacto-item">
+            <span>📱</span>
+            <span id="cv-telefono">(123) 456-7890</span>
+          </div>
+          <div class="cv-contacto-item">
+            <span>📍</span>
+            <span id="cv-ubicacion">Ciudad, País</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Contenido -->
+      <main class="cv-contenido">
+        <!-- Resumen Profesional -->
+        <section class="cv-seccion">
+          <h2 class="cv-seccion-titulo">Resumen Profesional</h2>
+          <p class="cv-resumen" id="cv-resumen">
+            Profesional con experiencia demostrada en el área. Enfocado en
+            resultados y con habilidades comprobadas en gestión de proyectos,
+            trabajo en equipo y resolución de problemas complejos.
+          </p>
+        </section>
+
+        <!-- Experiencia Laboral -->
+        <section class="cv-seccion">
+          <h2 class="cv-seccion-titulo">Experiencia Laboral</h2>
+          <div id="cv-experiencias">
+            <article class="cv-item">
+              <h3 class="cv-item-titulo">Puesto de Trabajo</h3>
+              <p class="cv-item-subtitulo">Nombre de la Empresa</p>
+              <p class="cv-item-fecha">Enero 2020 - Presente</p>
+              <div class="cv-item-descripcion">
+                <ul>
+                  <li>Logro o responsabilidad principal número uno</li>
+                  <li>Logro o responsabilidad principal número dos</li>
+                  <li>Logro o responsabilidad principal número tres</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Educación -->
+        <section class="cv-seccion">
+          <h2 class="cv-seccion-titulo">Educación</h2>
+          <div id="cv-educacion">
+            <article class="cv-item">
+              <h3 class="cv-item-titulo">Título o Grado Académico</h3>
+              <p class="cv-item-subtitulo">Nombre de la Institución</p>
+              <p class="cv-item-fecha">Año de Inicio - Año de Finalización</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Habilidades -->
+        <section class="cv-seccion">
+          <h2 class="cv-seccion-titulo">Habilidades</h2>
+          <div class="cv-habilidades-lista" id="cv-habilidades">
+            <div class="cv-habilidad">
+              <div class="cv-habilidad-icono"></div>
+              <span class="cv-habilidad-texto">Habilidad 1</span>
+            </div>
+            <div class="cv-habilidad">
+              <div class="cv-habilidad-icono"></div>
+              <span class="cv-habilidad-texto">Habilidad 2</span>
+            </div>
+            <div class="cv-habilidad">
+              <div class="cv-habilidad-icono"></div>
+              <span class="cv-habilidad-texto">Habilidad 3</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Referencias -->
+        <section class="cv-seccion">
+          <h2 class="cv-seccion-titulo">Referencias</h2>
+          <div class="cv-referencias-lista" id="cv-referencias">
+            <article class="cv-referencia">
+              <p class="cv-referencia-nombre">Nombre de Referencia</p>
+              <p class="cv-referencia-cargo">Cargo - Empresa</p>
+              <p class="cv-referencia-contacto">
+                referencia@ejemplo.com | 📱 (123) 456-7890
+              </p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV Creativo</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Courier New', 'Monaco', monospace;
+        color: #2c3e50;
+        background: linear-gradient(
+          135deg,
+          #667eea 0%,
+          #764ba2 50%,
+          #f093fb 100%
+        );
+        padding: 20px;
+      }
+
+      .cv-contenedor {
+        max-width: 850px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Encabezado Creativo */
+      .cv-encabezado {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        padding: 50px 40px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cv-encabezado::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 400px;
+        height: 400px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+      }
+
+      .cv-encabezado::after {
+        content: '';
+        position: absolute;
+        bottom: -30%;
+        left: -10%;
+        width: 300px;
+        height: 300px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+      }
+
+      .cv-encabezado-contenido {
+        position: relative;
+        z-index: 1;
+        color: white;
+      }
+
+      .cv-nombre {
+        font-size: 3rem;
+        font-weight: 900;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        letter-spacing: 3px;
+      }
+
+      .cv-titulo-profesional {
+        font-size: 1.5rem;
+        font-weight: 300;
+        margin-bottom: 20px;
+        opacity: 0.95;
+      }
+
+      .cv-contacto {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        font-size: 0.9rem;
+      }
+
+      .cv-contacto-item {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 8px 15px;
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+      }
+
+      /* Contenido */
+      .cv-contenido {
+        padding: 40px;
+      }
+
+      .cv-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 40px;
+      }
+
+      /* Secciones */
+      .cv-seccion {
+        margin-bottom: 35px;
+      }
+
+      .cv-seccion-titulo {
+        font-size: 1.6rem;
+        color: #f5576c;
+        margin-bottom: 20px;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        position: relative;
+        padding-left: 20px;
+      }
+
+      .cv-seccion-titulo::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 10px;
+        height: 10px;
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        border-radius: 50%;
+      }
+
+      /* Resumen con estilo */
+      .cv-resumen {
+        line-height: 1.8;
+        color: #555;
+        background: linear-gradient(135deg, #f093fb15 0%, #f5576c15 100%);
+        padding: 20px;
+        border-radius: 15px;
+        border-left: 4px solid #f5576c;
+        font-style: italic;
+      }
+
+      /* Items con diseño creativo */
+      .cv-item {
+        margin-bottom: 25px;
+        padding: 20px;
+        background: #f8f9fa;
+        border-radius: 15px;
+        border-left: 4px solid #f093fb;
+        transition: transform 0.2s;
+      }
+
+      .cv-item:hover {
+        transform: translateX(5px);
+      }
+
+      .cv-item-titulo {
+        font-size: 1.2rem;
+        font-weight: 900;
+        color: #2c3e50;
+        margin-bottom: 5px;
+      }
+
+      .cv-item-subtitulo {
+        font-size: 1rem;
+        color: #f5576c;
+        margin-bottom: 8px;
+        font-weight: 700;
+      }
+
+      .cv-item-fecha {
+        font-size: 0.85rem;
+        color: white;
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        padding: 4px 12px;
+        border-radius: 15px;
+        display: inline-block;
+        margin-bottom: 10px;
+      }
+
+      .cv-item-descripcion {
+        line-height: 1.6;
+        color: #555;
+      }
+
+      .cv-item-descripcion ul {
+        margin-left: 20px;
+        margin-top: 10px;
+      }
+
+      .cv-item-descripcion li {
+        margin-bottom: 5px;
+      }
+
+      .cv-item-descripcion li::marker {
+        color: #f5576c;
+      }
+
+      /* Sidebar */
+      .cv-sidebar .cv-seccion-titulo {
+        font-size: 1.2rem;
+      }
+
+      /* Habilidades con diseño circular */
+      .cv-habilidades-lista {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .cv-habilidad {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .cv-habilidad-punto {
+        width: 15px;
+        height: 15px;
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      .cv-habilidad-texto {
+        font-size: 0.95rem;
+        color: #2c3e50;
+        font-weight: 600;
+      }
+
+      /* Etiquetas de progreso creativas */
+      .cv-progreso {
+        margin-bottom: 15px;
+      }
+
+      .cv-progreso-nombre {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 5px;
+      }
+
+      .cv-progreso-barra {
+        height: 10px;
+        background: #e0e0e0;
+        border-radius: 10px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .cv-progreso-lleno {
+        height: 100%;
+        background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+        border-radius: 10px;
+        transition: width 0.3s ease;
+      }
+
+      /* Referencias con tarjetas */
+      .cv-referencia {
+        background: linear-gradient(135deg, #f093fb15 0%, #f5576c15 100%);
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        border-left: 3px solid #f5576c;
+      }
+
+      .cv-referencia-nombre {
+        font-weight: 900;
+        color: #2c3e50;
+        margin-bottom: 5px;
+      }
+
+      .cv-referencia-cargo {
+        font-size: 0.9rem;
+        color: #f5576c;
+        margin-bottom: 5px;
+        font-weight: 700;
+      }
+
+      .cv-referencia-contacto {
+        font-size: 0.85rem;
+        color: #777;
+      }
+
+      /* Responsive */
+      @media print {
+        body {
+          padding: 0;
+          background: white;
+        }
+        .cv-contenedor {
+          box-shadow: none;
+          border-radius: 0;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .cv-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .cv-nombre {
+          font-size: 2rem;
+        }
+
+        .cv-encabezado {
+          padding: 40px 20px;
+        }
+
+        .cv-contenido {
+          padding: 30px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cv-contenedor">
+      <!-- Encabezado Creativo -->
+      <header class="cv-encabezado">
+        <div class="cv-encabezado-contenido">
+          <h1 class="cv-nombre" id="cv-nombre">NOMBRE COMPLETO</h1>
+          <p class="cv-titulo-profesional" id="cv-titulo-profesional">
+            Diseñador • Creativo • Innovador
+          </p>
+          <div class="cv-contacto">
+            <div class="cv-contacto-item">
+              <span>📱 <span id="cv-telefono">(123) 456-7890</span></span>
+            </div>
+            <div class="cv-contacto-item">
+              <span>📧 <span id="cv-email">email@ejemplo.com</span></span>
+            </div>
+            <div class="cv-contacto-item">
+              <span>📍 <span id="cv-ubicacion">Ciudad, País</span></span>
+            </div>
+            <div class="cv-contacto-item">
+              <span>🌐 <span id="cv-portfolio">miportfolio.com</span></span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Contenido -->
+      <main class="cv-contenido">
+        <div class="cv-grid">
+          <!-- Columna Principal -->
+          <div class="cv-columna-principal">
+            <!-- Resumen -->
+            <section class="cv-seccion">
+              <h2 class="cv-seccion-titulo">Perfil</h2>
+              <p class="cv-resumen" id="cv-resumen">
+                Creativo apasionado con visión innovadora y habilidad para
+                transformar ideas en realidades visuales impactantes.
+                Especializado en diseño moderno y soluciones originales.
+              </p>
+            </section>
+
+            <!-- Experiencia -->
+            <section class="cv-seccion">
+              <h2 class="cv-seccion-titulo">Experiencia</h2>
+              <div id="cv-experiencias">
+                <article class="cv-item">
+                  <h3 class="cv-item-titulo">Puesto Creativo</h3>
+                  <p class="cv-item-subtitulo">Empresa Innovadora</p>
+                  <span class="cv-item-fecha">2020 - Presente</span>
+                  <div class="cv-item-descripcion">
+                    <ul>
+                      <li>
+                        Diseñé campañas visuales que aumentaron el engagement
+                      </li>
+                      <li>Lideré proyectos creativos de alto impacto</li>
+                      <li>Colaboré con equipos multidisciplinarios</li>
+                    </ul>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <!-- Educación -->
+            <section class="cv-seccion">
+              <h2 class="cv-seccion-titulo">Educación</h2>
+              <div id="cv-educacion">
+                <article class="cv-item">
+                  <h3 class="cv-item-titulo">Diseño Gráfico</h3>
+                  <p class="cv-item-subtitulo">Universidad de Arte</p>
+                  <span class="cv-item-fecha">2015 - 2019</span>
+                </article>
+              </div>
+            </section>
+          </div>
+
+          <!-- Sidebar -->
+          <aside class="cv-sidebar">
+            <!-- Habilidades -->
+            <section class="cv-seccion">
+              <h2 class="cv-seccion-titulo">Habilidades</h2>
+              <div class="cv-habilidades-lista" id="cv-habilidades">
+                <div class="cv-habilidad">
+                  <div class="cv-habilidad-punto"></div>
+                  <span class="cv-habilidad-texto">Adobe Creative Suite</span>
+                </div>
+                <div class="cv-habilidad">
+                  <div class="cv-habilidad-punto"></div>
+                  <span class="cv-habilidad-texto">Diseño UI/UX</span>
+                </div>
+                <div class="cv-habilidad">
+                  <div class="cv-habilidad-punto"></div>
+                  <span class="cv-habilidad-texto">Ilustración</span>
+                </div>
+                <div class="cv-habilidad">
+                  <div class="cv-habilidad-punto"></div>
+                  <span class="cv-habilidad-texto">Branding</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Software -->
+            <section class="cv-seccion">
+              <h2 class="cv-seccion-titulo">Software</h2>
+              <div id="cv-software">
+                <div class="cv-progreso">
+                  <p class="cv-progreso-nombre">Photoshop</p>
+                  <div class="cv-progreso-barra">
+                    <div class="cv-progreso-lleno" style="width: 95%"></div>
+                  </div>
+                </div>
+                <div class="cv-progreso">
+                  <p class="cv-progreso-nombre">Illustrator</p>
+                  <div class="cv-progreso-barra">
+                    <div class="cv-progreso-lleno" style="width: 90%"></div>
+                  </div>
+                </div>
+                <div class="cv-progreso">
+                  <p class="cv-progreso-nombre">Figma</p>
+                  <div class="cv-progreso-barra">
+                    <div class="cv-progreso-lleno" style="width: 85%"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Idiomas -->
+            <section class="cv-seccion">
+              <h2 class="cv-seccion-titulo">Idiomas</h2>
+              <div class="cv-habilidades-lista" id="cv-idiomas">
+                <div class="cv-habilidad">
+                  <div class="cv-habilidad-punto"></div>
+                  <span class="cv-habilidad-texto">Español • Nativo</span>
+                </div>
+                <div class="cv-habilidad">
+                  <div class="cv-habilidad-punto"></div>
+                  <span class="cv-habilidad-texto">Inglés • Fluido</span>
+                </div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
